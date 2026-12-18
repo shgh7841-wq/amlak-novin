@@ -535,3 +535,55 @@ select {
 }
 
 
+/* اصلاح محل منوی صفحه اصلی */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+header nav {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+header nav a {
+    text-align: center;
+}
+
+/* کادر ویژه خوش آمدگویی */
+.hero h1 {
+    display: inline-block;
+    background: linear-gradient(135deg, #d9aa4d, #f3d58c);
+    color: #081827;
+    padding: 14px 35px;
+    border-radius: 14px;
+    border: 2px solid #f3d58c;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 6px 22px rgba(217, 170, 77, 0.25);
+    margin-bottom: 22px;
+}
+
+/* نمایش مناسب در موبایل */
+@media (max-width: 560px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    header nav {
+        flex: 0 0 100%;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+        padding: 12px 18px;
+        max-width: 100%;
+    }
+}
+
