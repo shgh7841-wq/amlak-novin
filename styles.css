@@ -587,3 +587,34 @@ header nav a {
     }
 }
 
+/* اصلاح اختصاصی نوشته‌های کارت‌های دسته‌بندی املاک */
+
+.category {
+    display: block;
+    text-align: center;
+    line-height: 1.9;
+    padding: 25px 15px;
+}
+
+.category .emoji {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.category strong {
+    display: block;
+    font-size: 21px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+    white-space: normal;
+}
+
+.category .muted {
+    display: block;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-top: 5px;
+    white-space: normal;
+}
+
+
