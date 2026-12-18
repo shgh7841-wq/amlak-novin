@@ -593,3 +593,28 @@ p, span, a, label, li {
         grid-template-columns: 1fr;
     }
 }
+
+/* وسط چین کردن نوشته‌های صفحه تماس با ما */
+
+.contact-card {
+    text-align: center !important;
+}
+
+.contact-card h1,
+.contact-card h2,
+.contact-card h3,
+.contact-card p,
+.contact-card span {
+    text-align: center !important;
+}
+
+.contact-card .contact-link {
+    text-align: center !important;
+    display: block;
+}
+
+.contact-card {
+    margin-left: auto;
+    margin-right: auto;
+}
+
