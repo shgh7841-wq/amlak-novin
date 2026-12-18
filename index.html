@@ -207,13 +207,67 @@ const city=document.getElementById('city').value.trim().toLowerCase();
    </div>
   </article>
 
-</script>
- const SUPABASE_URL = 'https://dbldjdzwugpmrylompps.supabase.co/rest/v1/';
-const SUPABASE_KEY = 'sb_publishable_mdE7bnq_-Gq-Cds4LLNSuQ_K_zm1ylF;
+
+ const SUPABASE_URL = 'https://dbldjdzwugpmrylompps.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_mdE7bnq_-Gq-Cds4LLNSuQ_K_zm1ylF';
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+<script>
+const SUPABASE_URL = 'https://dbldjdzwugpmrylompps.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_mdE7bnq_-Gq-Cds4LLNSuQ_K_zm1ylF';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function loadProperties() {
+  const list = document.getElementById('propertyList');
+
+  if (!list) return;
+
+  const { data, error } = await supabaseClient
+    .from('properties')
+    .select('*')
+    .eq('status', 'published')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('خطا در دریافت آگهی‌ها:', error);
+    return;
+  }
+
+  list.innerHTML = '';
+
+  if (!data || data.length === 0) {
+    list.innerHTML = '<p>هنوز آگهی منتشرشده‌ای ثبت نشده است.</p>';
+    return;
+  }
+
+ data.forEach(property => {
+  list.innerHTML += `
+    <article class="property">
+      <div class="info">
+        <span class="tag">${property.deal_type || ''}</span>
+        <h3>${property.property_type || 'ملک'}</h3>
+        <p>📍 ${property.city || ''}</p>
+        <p>متراژ: ${property.area || '-'} متر</p>
+        <div class="price">
+          ${property.price || property.deposit || property.monthly_rent || 'توافقی'} تومان
+        </div>
+      </div>
+    </article>
+  ;`
+});
+
+
+loadProperties();
+</script>
 </body>
 </html>
+
+
