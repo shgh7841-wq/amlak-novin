@@ -464,4 +464,27 @@ p, span, a, label, li {
         padding: 20px;
     }
 }
+/* فقط اصلاح اندازه و تراز نوشته‌های صفحه اصلی */
+
+body {
+    font-size: 19px;
+}
+
+/* وسط‌چین کردن نوشته‌های بخش اصلی صفحه اول */
+
+.hero,
+.hero h1,
+.hero p {
+    text-align: center;
+}
+
+/* کمی درشت‌تر شدن نوشته‌های اصلی */
+
+.hero h1 {
+    font-weight: bold;
+}
+
+.hero p {
+    font-size: 17px;
+}
 
