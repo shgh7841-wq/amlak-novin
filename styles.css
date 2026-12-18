@@ -617,4 +617,9 @@ p, span, a, label, li {
     margin-left: auto;
     margin-right: auto;
 }
+.contact-info {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+}
 
