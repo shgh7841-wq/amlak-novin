@@ -53,6 +53,7 @@ body {
     text-align: right;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
+    font-size: 20px;
 }
 
 button,
@@ -88,10 +89,14 @@ img {
 header {
     background: var(--panel);
     border-bottom: 1px solid var(--line);
-    padding: 15px 0;
+    padding: 15px 20px;
     position: sticky;
     top: 0;
     z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
 header .container {
@@ -120,10 +125,18 @@ nav {
     gap: 25px;
 }
 
+header nav {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
 nav a {
     color: var(--text);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 500;
+    text-align: center;
 }
 
 nav a:hover {
@@ -143,7 +156,7 @@ button,
     border: none;
     border-radius: 9px;
     padding: 11px 22px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     transition: 0.3s;
 }
@@ -181,14 +194,23 @@ button,
 .hero h1 {
     font-size: clamp(28px, 4vw, 45px);
     font-weight: 800;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
+    display: inline-block;
+    background: linear-gradient(135deg, #d9aa4d, #f3d58c);
+    color: #081827;
+    padding: 14px 35px;
+    border-radius: 14px;
+    border: 2px solid #f3d58c;
+    text-align: center;
+    box-shadow: 0 6px 22px rgba(217, 170, 77, 0.25);
 }
 
 .hero p {
     color: #d1dce5;
-    font-size: 16px;
+    font-size: 18px;
     max-width: 750px;
     margin: 0 auto 25px;
+    text-align: center;
 }
 
 /* Section headings */
@@ -210,7 +232,7 @@ button,
     margin-top: 8px;
 }
 
-/* Categories */
+/* Categories - Main Page */
 
 .categories {
     display: grid;
@@ -275,7 +297,7 @@ button,
 }
 
 .property p {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--muted);
     padding: 0 18px;
 }
@@ -319,7 +341,7 @@ button,
     color: var(--text);
     border-radius: 8px;
     padding: 12px;
-    font-size: 14px;
+    font-size: 15px;
 }
 
 /* Forms */
@@ -333,7 +355,7 @@ select {
     color: var(--text);
     border-radius: 9px;
     padding: 13px 15px;
-    font-size: 14px;
+    font-size: 15px;
     outline: none;
 }
 
@@ -406,13 +428,19 @@ p, span, a, label, li {
 /* Responsive */
 
 @media (max-width: 850px) {
+
     header .container {
         flex-wrap: wrap;
     }
 
-    nav {
+    header {
+        flex-wrap: wrap;
+    }
+
+    header nav {
         order: 3;
         width: 100%;
+        flex: 0 0 100%;
         justify-content: center;
         flex-wrap: wrap;
         gap: 15px;
@@ -428,6 +456,7 @@ p, span, a, label, li {
 }
 
 @media (max-width: 560px) {
+
     .brand {
         font-size: 21px;
     }
@@ -437,7 +466,7 @@ p, span, a, label, li {
     }
 
     nav a {
-        font-size: 12px;
+        font-size: 14px;
     }
 
     .hero {
@@ -446,6 +475,8 @@ p, span, a, label, li {
 
     .hero h1 {
         font-size: 25px;
+        padding: 12px 18px;
+        max-width: 100%;
     }
 
     .heading h2 {
@@ -464,157 +495,101 @@ p, span, a, label, li {
         padding: 20px;
     }
 }
-/* فقط اصلاح اندازه و تراز نوشته‌های صفحه اصلی */
 
-body {
-    font-size: 19px;
+/* ==================================
+   CATEGORY PAGE - ONLY CATEGORIES.HTML
+   اختصاصی صفحه دسته بندی املاک
+================================== */
+
+.categories-page main > section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
 }
 
-/* وسط‌چین کردن نوشته‌های بخش اصلی صفحه اول */
-
-.hero,
-.hero h1,
-.hero p {
+.categories-page main > section h1 {
     text-align: center;
+    font-size: 32px;
+    line-height: 1.8;
+    margin-bottom: 12px;
 }
 
-/* کمی درشت‌تر شدن نوشته‌های اصلی */
-
-.hero h1 {
-    font-weight: bold;
+.categories-page main > section > p {
+    text-align: center;
+    font-size: 19px;
+    line-height: 1.9;
+    margin-bottom: 25px;
 }
 
-.hero p {
-    font-size: 17px;
+.categories-page .categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 30px 0;
 }
 
-/* اصلاح نهایی اندازه فونت سایت مشاور املاک نوین */
-
-/* اندازه عمومی نوشته‌ها */
-body {
-    font-size: 20px;
+.categories-page .category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 210px;
+    padding: 22px 15px;
+    text-align: center;
     line-height: 1.9;
 }
 
-/* منوی اصلی */
-nav a {
-    font-size: 15px;
+.categories-page .category .emoji {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 12px;
 }
 
-/* دکمه‌ها */
-button,
-.btn {
-    font-size: 15px;
+.categories-page .category strong {
+    display: block;
+    font-family: 'B Nazanin', Tahoma, serif;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.8;
+    margin-bottom: 8px;
+    white-space: normal;
+    overflow-wrap: break-word;
 }
 
-/* نوشته‌های توضیحی */
-.hero p {
+.categories-page .category .muted {
+    display: block;
+    font-family: 'B Nazanin', Tahoma, serif;
     font-size: 18px;
+    line-height: 1.8;
+    margin-top: 3px;
+    white-space: normal;
 }
 
-.property p {
-    font-size: 14px;
-}
+@media (max-width: 700px) {
 
-/* فرم‌ها */
-input,
-textarea,
-select {
-    font-size: 15px;
-}
-
-/* نمایش بهتر در موبایل */
-@media (max-width: 560px) {
-    nav a {
-        font-size: 14px;
+    .categories-page .categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
-    .hero p {
+    .categories-page .category {
+        min-height: 190px;
+        padding: 18px 10px;
+    }
+
+    .categories-page .category strong {
+        font-size: 20px;
+    }
+
+    .categories-page .category .muted {
         font-size: 17px;
     }
 }
 
+@media (max-width: 380px) {
 
-/* اصلاح محل منوی صفحه اصلی */
-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-header nav {
-    flex: 1;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-}
-
-header nav a {
-    text-align: center;
-}
-
-/* کادر ویژه خوش آمدگویی */
-.hero h1 {
-    display: inline-block;
-    background: linear-gradient(135deg, #d9aa4d, #f3d58c);
-    color: #081827;
-    padding: 14px 35px;
-    border-radius: 14px;
-    border: 2px solid #f3d58c;
-    font-size: clamp(28px, 4vw, 42px);
-    font-weight: bold;
-    text-align: center;
-    box-shadow: 0 6px 22px rgba(217, 170, 77, 0.25);
-    margin-bottom: 22px;
-}
-
-/* نمایش مناسب در موبایل */
-@media (max-width: 560px) {
-    header {
-        flex-wrap: wrap;
-    }
-
-    header nav {
-        flex: 0 0 100%;
-        justify-content: center;
-    }
-
-    .hero h1 {
-        font-size: 25px;
-        padding: 12px 18px;
-        max-width: 100%;
+    .categories-page .categories {
+        grid-template-columns: 1fr;
     }
 }
-
-/* اصلاح اختصاصی نوشته‌های کارت‌های دسته‌بندی املاک */
-
-.category {
-    display: block;
-    text-align: center;
-    line-height: 1.9;
-    padding: 25px 15px;
-}
-
-.category .emoji {
-    display: block;
-    margin-bottom: 12px;
-}
-
-.category strong {
-    display: block;
-    font-size: 21px;
-    line-height: 1.8;
-    margin-bottom: 8px;
-    white-space: normal;
-}
-
-.category .muted {
-    display: block;
-    font-size: 16px;
-    line-height: 1.9;
-    margin-top: 5px;
-    white-space: normal;
-}
-
-
