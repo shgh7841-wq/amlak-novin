@@ -205,6 +205,14 @@ const city=document.getElementById('city').value.trim().toLowerCase();
  document.getElementById('noResult').style.display=count?'none':'block';
  document.getElementById('properties').scrollIntoView({behavior:'smooth'});
 }
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </script>
+ const SUPABASE_URL = 'https://dbldjdzwugpmrylompps.supabase.co/rest/v1/';
+const SUPABASE_KEY = 'sb_publishable_mdE7bnq_-Gq-Cds4LLNSuQ_K_zm1ylF;
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 </body>
 </html>
