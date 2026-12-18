@@ -488,3 +488,50 @@ body {
     font-size: 17px;
 }
 
+/* اصلاح نهایی اندازه فونت سایت مشاور املاک نوین */
+
+/* اندازه عمومی نوشته‌ها */
+body {
+    font-size: 20px;
+    line-height: 1.9;
+}
+
+/* منوی اصلی */
+nav a {
+    font-size: 15px;
+}
+
+/* دکمه‌ها */
+button,
+.btn {
+    font-size: 15px;
+}
+
+/* نوشته‌های توضیحی */
+.hero p {
+    font-size: 18px;
+}
+
+.property p {
+    font-size: 14px;
+}
+
+/* فرم‌ها */
+input,
+textarea,
+select {
+    font-size: 15px;
+}
+
+/* نمایش بهتر در موبایل */
+@media (max-width: 560px) {
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+}
+
+
