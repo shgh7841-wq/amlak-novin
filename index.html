@@ -207,15 +207,6 @@ const city=document.getElementById('city').value.trim().toLowerCase();
    </div>
   </article>
 
-
- const SUPABASE_URL = 'https://dbldjdzwugpmrylompps.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_mdE7bnq_-Gq-Cds4LLNSuQ_K_zm1ylF';
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
 <script>
 const SUPABASE_URL = 'https://dbldjdzwugpmrylompps.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_mdE7bnq_-Gq-Cds4LLNSuQ_K_zm1ylF';
@@ -260,10 +251,10 @@ async function loadProperties() {
           ${property.price || property.deposit || property.monthly_rent || 'توافقی'} تومان
         </div>
       </div>
-    </article>
-  ;`
-});
-
+  </article>
+    `;
+  });
+}
 
 loadProperties();
 </script>
