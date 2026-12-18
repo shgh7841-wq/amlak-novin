@@ -5,20 +5,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071827">
-<title>مشاور املاک نوین | کوهین قزوین</title>
+<title>دسته‌بندی املاک | مشاور املاک نوین</title>
 <link rel="stylesheet" href="styles.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script defer src="app.js"></script>
 </head>
-<body>
+<body class="categories-page">
+
 <header>
-  <a href="index.html" class="brand">نوین<small>مشاور املاک | کوهین قزوین</small></a>
+  <a href="index.html" class="brand">
+    نوین
+    <small>مشاور املاک | کوهین قزوین</small>
+  </a>
+
   <nav>
     <a href="index.html" data-fa="صفحه اصلی" data-en="Home">صفحه اصلی</a>
     <a href="categories.html" data-fa="دسته‌بندی املاک" data-en="Categories">دسته‌بندی املاک</a>
     <a href="listings.html" data-fa="آگهی‌ها" data-en="Listings">آگهی‌ها</a>
     <a href="contact.html" data-fa="تماس با ما" data-en="Contact Us">تماس با ما</a>
   </nav>
+
   <div class="actions">
     <button class="outline" onclick="toggleTheme()" data-fa="تغییر تم" data-en="Theme">تغییر تم</button>
     <button class="outline" id="languageButton" onclick="toggleLanguage()">فارسی / English</button>
@@ -27,22 +33,69 @@
 
 <main>
 <section>
-<h1 data-fa="دسته‌بندی املاک" data-en="Property Categories">دسته‌بندی املاک</h1>
-<p class="muted" data-fa="برای مشاهده آگهی‌های هر گروه، روی دسته موردنظر کلیک کنید." data-en="Choose a category to view its listings.">برای مشاهده آگهی‌های هر گروه، روی دسته موردنظر کلیک کنید.</p>
+
+<h1 data-fa="دسته‌بندی املاک" data-en="Property Categories">
+دسته‌بندی املاک
+</h1>
+
+<p class="muted" data-fa="برای مشاهده آگهی‌های هر گروه، روی دسته موردنظر کلیک کنید."
+data-en="Choose a category to view its listings.">
+برای مشاهده آگهی‌های هر گروه، روی دسته موردنظر کلیک کنید.
+</p>
+
 <div class="categories">
-<a class="category" href="listings.html?kind=باغ"><div class="emoji">🌳</div><strong data-fa="باغ" data-en="Garden">باغ</strong><span class="muted" data-fa="خرید، فروش و اجاره" data-en="Buy, sell and rent">خرید، فروش و اجاره</span></a>
-<a class="category" href="listings.html?kind=ویلا"><div class="emoji">🏡</div><strong data-fa="ویلا" data-en="Villa">ویلا</strong><span class="muted" data-fa="ویلاهای مسکونی و تفریحی" data-en="Residential and holiday villas">ویلاهای مسکونی و تفریحی</span></a>
-<a class="category" href="listings.html?kind=مسکونی"><div class="emoji">🏠</div><strong data-fa="مسکونی" data-en="Residential">مسکونی</strong><span class="muted" data-fa="آپارتمان و خانه" data-en="Apartments and houses">آپارتمان و خانه</span></a>
-<a class="category" href="listings.html?kind=تجاری"><div class="emoji">🏢</div><strong data-fa="تجاری" data-en="Commercial">تجاری</strong><span class="muted" data-fa="مغازه و واحد تجاری" data-en="Shops and commercial units">مغازه و واحد تجاری</span></a>
-<a class="category" href="listings.html?kind=زمین"><div class="emoji">📍</div><strong data-fa="زمین" data-en="Land">زمین</strong><span class="muted" data-fa="زمین مسکونی و تجاری" data-en="Residential and commercial land">زمین مسکونی و تجاری</span></a>
-<a class="category" href="listings.html?kind=آپارتمان"><div class="emoji">🏬</div><strong data-fa="آپارتمان" data-en="Apartment">آپارتمان</strong><span class="muted" data-fa="واحدهای آپارتمانی" data-en="Apartment units">واحدهای آپارتمانی</span></a>
+
+<a class="category" href="listings.html?kind=باغ">
+<div class="emoji">🌳</div>
+<strong data-fa="باغ" data-en="Garden">باغ</strong>
+<span class="muted" data-fa="خرید، فروش و اجاره" data-en="Buy, sell and rent">خرید، فروش و اجاره</span>
+</a>
+
+<a class="category" href="listings.html?kind=ویلا">
+<div class="emoji">🏡</div>
+<strong data-fa="ویلا" data-en="Villa">ویلا</strong>
+<span class="muted" data-fa="ویلاهای مسکونی و تفریحی" data-en="Residential and holiday villas">ویلاهای مسکونی و تفریحی</span>
+</a>
+
+<a class="category" href="listings.html?kind=مسکونی">
+<div class="emoji">🏠</div>
+<strong data-fa="مسکونی" data-en="Residential">مسکونی</strong>
+<span class="muted" data-fa="آپارتمان و خانه" data-en="Apartments and houses">آپارتمان و خانه</span>
+</a>
+
+<a class="category" href="listings.html?kind=تجاری">
+<div class="emoji">🏢</div>
+<strong data-fa="تجاری" data-en="Commercial">تجاری</strong>
+<span class="muted" data-fa="مغازه و واحد تجاری" data-en="Shops and commercial units">مغازه و واحد تجاری</span>
+</a>
+
+<a class="category" href="listings.html?kind=زمین">
+<div class="emoji">📍</div>
+<strong data-fa="زمین" data-en="Land">زمین</strong>
+<span class="muted" data-fa="زمین مسکونی و تجاری" data-en="Residential and commercial land">زمین مسکونی و تجاری</span>
+</a>
+
+<a class="category" href="listings.html?kind=آپارتمان">
+<div class="emoji">🏬</div>
+<strong data-fa="آپارتمان" data-en="Apartment">آپارتمان</strong>
+<span class="muted" data-fa="واحدهای آپارتمانی" data-en="Apartment units">واحدهای آپارتمانی</span>
+</a>
+
 </div>
 </section>
 </main>
 
 <footer>
-<span data-fa="© تمامی حقوق متعلق به مشاور املاک نوین است." data-en="© All rights reserved by Novin Real Estate.">© تمامی حقوق متعلق به مشاور املاک نوین است.</span><br>
-<span data-fa="کوهین - استان قزوین" data-en="Kohin - Qazvin Province">کوهین - استان قزوین</span>
+<span data-fa="© تمامی حقوق متعلق به مشاور املاک نوین است."
+data-en="© All rights reserved by Novin Real Estate.">
+© تمامی حقوق متعلق به مشاور املاک نوین است.
+</span>
+<br>
+<span data-fa="کوهین - استان قزوین" data-en="Kohin - Qazvin Province">
+کوهین - استان قزوین
+</span>
 </footer>
+
 </body>
 </html>
+
