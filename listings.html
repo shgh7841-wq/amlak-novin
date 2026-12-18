@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071827">
+<title>مشاور املاک نوین | کوهین قزوین</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <a href="index.html" class="brand">نوین<small>مشاور املاک | کوهین قزوین</small></a>
+  <nav>
+    <a href="index.html" data-fa="صفحه اصلی" data-en="Home">صفحه اصلی</a>
+    <a href="categories.html" data-fa="دسته‌بندی املاک" data-en="Categories">دسته‌بندی املاک</a>
+    <a href="listings.html" data-fa="آگهی‌ها" data-en="Listings">آگهی‌ها</a>
+    <a href="contact.html" data-fa="تماس با ما" data-en="Contact Us">تماس با ما</a>
+  </nav>
+  <div class="actions">
+    <button class="outline" onclick="toggleTheme()" data-fa="تغییر تم" data-en="Theme">تغییر تم</button>
+    <button class="outline" id="languageButton" onclick="toggleLanguage()">فارسی / English</button>
+  </div>
+</header>
+
+<main>
+<section>
+<h1 data-fa="آگهی‌های املاک" data-en="Property Listings">آگهی‌های املاک</h1>
+<div class="filters">
+<select id="kindFilter">
+<option value="" data-fa="همه نوع ملک" data-en="All property types">همه نوع ملک</option>
+<option value="باغ">باغ</option>
+<option value="ویلا">ویلا</option>
+<option value="مسکونی">مسکونی</option>
+<option value="تجاری">تجاری</option>
+<option value="زمین">زمین</option>
+<option value="آپارتمان">آپارتمان</option>
+</select>
+<select id="dealFilter">
+<option value="" data-fa="همه معاملات" data-en="All deal types">همه معاملات</option>
+<option value="خرید">خرید</option>
+<option value="فروش">فروش</option>
+<option value="رهن">رهن</option>
+<option value="اجاره">اجاره</option>
+</select>
+<input id="cityFilter" data-fa-placeholder="شهر یا منطقه" data-en-placeholder="City or area" placeholder="شهر یا منطقه">
+<input id="budgetFilter" type="number" data-fa-placeholder="حداکثر قیمت (تومان)" data-en-placeholder="Maximum price (Toman)" placeholder="حداکثر قیمت (تومان)">
+<button class="gold-btn" onclick="filterListings()" data-fa="جستجو" data-en="Search">جستجو</button>
+</div>
+<div class="properties" id="propertyList"></div>
+</section>
+</main>
+
+<footer>
+<span data-fa="© تمامی حقوق متعلق به مشاور املاک نوین است." data-en="© All rights reserved by Novin Real Estate.">© تمامی حقوق متعلق به مشاور املاک نوین است.</span><br>
+<span data-fa="کوهین - استان قزوین" data-en="Kohin - Qazvin Province">کوهین - استان قزوین</span>
+</footer>
+</body>
+</html>
