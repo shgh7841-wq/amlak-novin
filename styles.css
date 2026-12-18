@@ -3,7 +3,7 @@
     font-family: 'B Nazanin';
     src: url('./fonts/BNazanin.woff2') format('woff2'),
          url('./fonts/BNazanin.ttf') format('truetype');
-    font-weight: 100 900;
+    font-weight: normal;
     font-style: normal;
 }
 
@@ -464,3 +464,4 @@ p, span, a, label, li {
         padding: 20px;
     }
 }
+
