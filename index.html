@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -5,98 +6,274 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071827">
 <title>مشاور املاک نوین | کوهین قزوین</title>
-<style>
-:root{
- --bg:#081827;--panel:#102438;--gold:#d9aa4d;
- --text:#f7f5ef;--muted:#b7c1ca;--line:#294052;
-}
-body.light{
- --bg:#f4f6f8;--panel:#fff;--gold:#a87922;
- --text:#142333;--muted:#667482;--line:#dce2e7;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:.3s}
-a{color:inherit;text-decoration:none}
-button,select,input{font:inherit}
-header{background:var(--panel);border-bottom:1px solid var(--line);
-padding:15px 6%;display:flex;justify-content:space-between;
-align-items:center;gap:15px;flex-wrap:wrap}
-.brand{font-size:25px;font-weight:bold;color:var(--gold)}
-.brand small{display:block;font-size:12px;color:var(--muted)}
-nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
-nav a:hover{color:var(--gold)}
-button{cursor:pointer}
-.theme{background:transparent;color:var(--gold);
-border:1px solid var(--gold);padding:7px 13px;border-radius:9px}
-.hero{padding:65px 6%;text-align:center;
-background:linear-gradient(120deg,#061321,#17344d)}
-.hero h1{font-size:38px;color:#e5b85e;margin:0 0 10px}
-.hero p{color:#d2dbe3}
-.search{max-width:950px;margin:28px auto 0;background:white;
-padding:12px;border-radius:14px;display:grid;
-grid-template-columns:repeat(4,1fr) auto;gap:9px}
-.search select,.search input{padding:12px;border:1px solid #ddd;
-border-radius:8px;min-width:0;color:#263747;background:white}
-.gold-btn{background:#bd8c36;color:white;border:0;
-border-radius:9px;padding:12px 22px;font-weight:bold}
-section{padding:38px 6%}
-.heading{display:flex;justify-content:space-between;
-align-items:center;flex-wrap:wrap;margin-bottom:20px}
-.heading h2{margin:0;color:var(--gold)}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.category{background:var(--panel);border:1px solid var(--line);
-padding:19px;border-radius:12px;text-align:center;cursor:pointer;
-transition:.2s}
-.category:hover{border-color:var(--gold);transform:translateY(-3px)}
-.category strong{display:block;font-size:17px}
-.category span{font-size:12px;color:var(--muted)}
-.properties{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.property{background:var(--panel);border:1px solid var(--line);
-border-radius:14px;overflow:hidden}
-.photo{height:175px;background:linear-gradient(135deg,#243e53,#102438);
-display:grid;place-items:center;color:var(--gold);font-size:48px}
-.info{padding:16px}
-.info h3{margin:0 0 8px}
-.info p{color:var(--muted);font-size:13px;margin:5px 0}
-.price{color:var(--gold);font-weight:bold;margin-top:12px}
-.tag{display:inline-block;background:rgba(217,170,77,.13);
-color:var(--gold);padding:3px 9px;border-radius:6px;font-size:12px}
-.contact{background:var(--panel);border:1px solid var(--line);
-border-radius:15px;padding:25px;text-align:center}
-.contact h2{color:var(--gold)}
-.contact a{color:var(--gold);font-size:21px;font-weight:bold}
-footer{padding:28px 6%;text-align:center;border-top:1px solid var(--line);
-color:var(--muted);font-size:13px}
-@media(max-width:850px){
- .search{grid-template-columns:repeat(2,1fr)}
- .properties{grid-template-columns:repeat(2,1fr)}
- .categories{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:520px){
- .hero h1{font-size:27px}
- .search,.properties{grid-template-columns:1fr}
- nav{gap:12px}
-}
-</style>
-</head>
- <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-html, body {
-  direction: rtl;
-  text-align: right;
-  font-family: 'Vazirmatn', sans-serif;
+:root {
+  --bg:#081827;
+  --panel:#102438;
+  --gold:#d9aa4d;
+  --text:#f7f5ef;
+  --muted:#b7c1ca;
+  --line:#294052;
+  --hero-a:#061321;
+  --hero-b:#17344d;
+  --field-bg:#ffffff;
+  --field-text:#263747;
+}
+
+body.light {
+  --bg:#f4f6f8;
+  --panel:#ffffff;
+  --gold:#a87922;
+  --text:#142333;
+  --muted:#667482;
+  --line:#dce2e7;
+  --hero-a:#e8eef4;
+  --hero-b:#d5e0e9;
+}
+
+* {box-sizing:border-box}
+
+html,body {
+  margin:0;
+  direction:rtl;
+  text-align:right;
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  line-height:1.9;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  transition:background .3s,color .3s;
+}
+
+a {color:inherit;text-decoration:none}
+button,select,input {font:inherit}
+button {cursor:pointer}
+
+header {
+  background:var(--panel);
+  border-bottom:1px solid var(--line);
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.brand {
+  font-size:25px;
+  font-weight:bold;
+  color:var(--gold);
+}
+
+.brand small {
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+}
+
+nav {
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+  font-size:14px;
+}
+
+nav a:hover {color:var(--gold)}
+
+.theme,.language {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  padding:7px 13px;
+  border-radius:9px;
+}
+
+.hero {
+  padding:65px 6%;
+  text-align:center;
+  background:linear-gradient(120deg,var(--hero-a),var(--hero-b));
+}
+
+.hero h1 {
+  font-size:38px;
+  color:#e5b85e;
+  margin:0 0 10px;
+}
+
+body.light .hero h1 {color:#8a641d}
+body.light .hero p {color:#34495b}
+.hero p {color:#d2dbe3}
+
+.search {
+  max-width:950px;
+  margin:28px auto 0;
+  background:var(--panel);
+  padding:12px;
+  border-radius:14px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr) auto;
+  gap:9px;
+}
+
+.search select,.search input {
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:8px;
+  min-width:0;
+  color:var(--field-text);
+  background:var(--field-bg);
+}
+
+.gold-btn {
+  background:#bd8c36;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:12px 22px;
+  font-weight:bold;
+}
+
+section {padding:38px 6%}
+
+.heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.heading h2 {margin:0;color:var(--gold)}
+
+.categories {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+
+.category {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:19px;
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.category:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.category strong {
+  display:block;
+  font-size:17px;
+}
+
+.category span {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.properties {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.property {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+}
+
+.info {padding:16px}
+.info h3 {margin:0 0 8px}
+
+.info p {
+  color:var(--muted);
+  font-size:13px;
+  margin:5px 0;
+}
+
+.price {
+  color:var(--gold);
+  font-weight:bold;
+  margin-top:12px;
+}
+
+.tag {
+  display:inline-block;
+  background:rgba(217,170,77,.13);
+  color:var(--gold);
+  padding:3px 9px;
+  border-radius:6px;
+  font-size:12px;
+}
+
+.contact {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:25px;
+  text-align:center;
+}
+
+.contact h2 {color:var(--gold)}
+.contact a {
+  color:var(--gold);
+  font-size:21px;
+  font-weight:bold;
+}
+
+footer {
+  padding:28px 6%;
+  text-align:center;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:13px;
+}
+
+body,header,.category,.property,.contact,footer {
+  transition:background-color .3s,color .3s,border-color .3s;
+}
+
+html[dir="ltr"] {
+  direction:ltr;
+  text-align:left;
+}
+
+@media(max-width:850px) {
+  .search {grid-template-columns:repeat(2,1fr)}
+  .properties {grid-template-columns:repeat(2,1fr)}
+  .categories {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:520px) {
+  .hero h1 {font-size:27px}
+  .search,.properties {grid-template-columns:1fr}
+  nav {gap:12px}
 }
 </style>
+</head>
 
 <body>
+
 <header>
-  <a href="#" class="brand" data-fa="نوین" data-en="Novin">
-    نوین
-    <small data-fa="مشاور املاک | کوهین قزوین" data-en="Real Estate | Kohin, Qazvin">
+  <a href="#" class="brand">
+    <span data-fa="نوین" data-en="Novin">نوین</span>
+    <small data-fa="مشاور املاک | کوهین قزوین"
+           data-en="Real Estate | Kohin, Qazvin">
       مشاور املاک | کوهین قزوین
     </small>
   </a>
@@ -108,9 +285,16 @@ html, body {
     <a href="#contact" data-fa="تماس با ما" data-en="Contact Us">تماس با ما</a>
   </nav>
 
-  <button class="theme" onclick="toggleTheme()">☀️ / ☾ <span data-fa="تغییر تم" data-en="Change Theme">تغییر تم</span></button>
-  <button class="language" onclick="toggleLanguage()">فارسی / English</button>
+  <button class="theme" onclick="toggleTheme()">
+    <span id="themeIcon">☀️</span>
+    <span data-fa="تغییر تم" data-en="Change Theme">تغییر تم</span>
+  </button>
+
+  <button class="language" onclick="toggleLanguage()">
+    فارسی / English
+  </button>
 </header>
+
 <div class="hero">
   <h1 data-fa="به مشاور املاک نوین خوش آمدید"
       data-en="Welcome to Novin Real Estate">
@@ -123,6 +307,7 @@ html, body {
   </p>
 
   <div class="search">
+
     <select id="deal">
       <option value="" data-fa="نوع معامله" data-en="Deal Type">نوع معامله</option>
       <option value="خرید" data-fa="خرید" data-en="Buy">خرید</option>
@@ -153,6 +338,7 @@ html, body {
 
     <button class="gold-btn" onclick="searchProperties()"
       data-fa="جستجو" data-en="Search">جستجو</button>
+
   </div>
 </div>
 
@@ -162,6 +348,7 @@ html, body {
   </div>
 
   <div class="categories">
+
     <div class="category" onclick="chooseKind('باغ')">🌳
       <strong data-fa="باغ" data-en="Garden">باغ</strong>
       <span data-fa="خرید و فروش و اجاره" data-en="Buy, sell and rent">خرید و فروش و اجاره</span>
@@ -201,8 +388,10 @@ html, body {
       <strong data-fa="رهن و اجاره" data-en="Rent and Lease">رهن و اجاره</strong>
       <span data-fa="ملک موردنظر خود را بیابید" data-en="Find your desired property">ملک موردنظر خود را بیابید</span>
     </div>
+
   </div>
 </section>
+
 <section id="properties">
   <div class="heading">
     <h2 data-fa="جدیدترین آگهی‌ها" data-en="Latest Listings">جدیدترین آگهی‌ها</h2>
@@ -236,67 +425,16 @@ html, body {
     © تمامی حقوق متعلق به مشاور املاک نوین است.
   </span>
   <br>
-  <span data-fa="کوهین - استان قزوین" data-en="Kohin - Qazvin Province">
+  <span data-fa="کوهین - استان قزوین"
+        data-en="Kohin - Qazvin Province">
     کوهین - استان قزوین
   </span>
 </footer>
 
-<script>
-function toggleTheme(){
- document.body.classList.toggle('light');
-}
-function chooseKind(value){
- document.getElementById('kind').value=value;
- searchProperties();
-}
-function chooseDeal(value){
- document.getElementById('deal').value=value;
- searchProperties();
-}
-function searchProperties(){
- const deal=document.getElementById('deal').value;
- const kind=document.getElementById('kind').value;
-const city=document.getElementById('city').value.trim().toLowerCase();
- const budget=Number(document.getElementById('budget').value)||Infinity;
- let count=0;
- document.querySelectorAll('.property').forEach(item=>{
-  const ok=(!deal||item.dataset.deal===deal)&&
-   (!kind||item.dataset.kind===kind)&&
-   (!city||item.dataset.city.toLowerCase().includes(city))&&
-   Number(item.dataset.price)<=budget;
-  item.style.display=ok?'block':'none';
-  if(ok)count++;
- });
- document.getElementById('noResult').style.display=count?'none':'block';
- document.getElementById('properties').scrollIntoView({behavior:'smooth'});
-}
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
- <article class="property" data-kind="ویلا" data-deal="فروش" data-city="کوهین" data-price="5000000000">
-   <div class="photo">:house_with_garden:</div>
-   <div class="info"><span class="tag">فروش ویلا</span>
-    <h3>ویلای نمونه دوبلکس</h3>
-    <p>:round_pushpin: کوهین</p><p>متراژ: ۳۰۰ متر | ۳ اتاق</p>
-    <div class="price">۵ میلیارد تومان</div>
-   </div>
-  </article>
-  <article class="property" data-kind="مسکونی" data-deal="رهن" data-city="کوهین" data-price="800000000">
-   <div class="photo">:house:</div>
-   <div class="info"><span class="tag">رهن مسکونی</span>
-    <h3>خانه نمونه مسکونی</h3>
-    <p>:round_pushpin: کوهین</p><p>متراژ: ۱۲۰ متر | ۲ اتاق</p>
-    <div class="price">۸۰۰ میلیون تومان ودیعه</div>
-   </div>
-  </article>
-  <article class="property" data-kind="تجاری" data-deal="اجاره" data-city="کوهین" data-price="20000000">
-   <div class="photo">:office:</div>
-   <div class="info"><span class="tag">اجاره تجاری</span>
-    <h3>واحد تجاری نمونه</h3>
-    <p>:round_pushpin: کوهین</p><p>متراژ: ۶۰ متر</p>
-    <div class="price">۲۰ میلیون تومان اجاره</div>
-   </div>
-  </article>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+// اتصال Supabase
 const SUPABASE_URL = 'https://dbldjdzwugpmrylompps.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_mdE7bnq_-Gq-Cds4LLNSuQ_K_zm1ylF';
 
@@ -305,84 +443,284 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+// ترجمه اطلاعات آگهی‌ها
+const translations = {
+  deal: {
+    'خرید':'Buy',
+    'فروش':'Sell',
+    'رهن':'Deposit',
+    'اجاره':'Rent',
+    'خرید و فروش':'Buy and Sell',
+    'رهن و اجاره':'Rent and Lease'
+  },
+  kind: {
+    'باغ':'Garden',
+    'ویلا':'Villa',
+    'مسکونی':'Residential',
+    'تجاری':'Commercial',
+    'زمین':'Land',
+    'آپارتمان':'Apartment',
+    'ملک':'Property'
+  }
+};
+
+function currentLang() {
+  return document.documentElement.lang === 'en' ? 'en' : 'fa';
+}
+
+function translateValue(value,type) {
+  if (!value) return '';
+  return currentLang() === 'en'
+    ? (translations[type]?.[value] || value)
+    : value;
+}
+
+// تغییر زبان
+function applyLanguage(lang) {
+  const root = document.documentElement;
+
+  root.lang = lang;
+  root.dir = lang === 'en' ? 'ltr' : 'rtl';
+
+  document.querySelectorAll('[data-fa][data-en]').forEach(element => {
+    const value = lang === 'en'
+      ? element.dataset.en
+      : element.dataset.fa;
+
+    element.textContent = value;
+  });
+
+  document.querySelectorAll('[data-fa-placeholder][data-en-placeholder]').forEach(element => {
+    element.placeholder = lang === 'en'
+      ? element.dataset.enPlaceholder
+      : element.dataset.faPlaceholder;
+  });
+
+  const languageButton = document.querySelector('.language');
+
+  if (languageButton) {
+    languageButton.textContent =
+      lang === 'en' ? 'English / فارسی' : 'فارسی / English';
+  }
+
+  document.querySelectorAll('#deal option, #kind option').forEach(option => {
+    if (option.dataset.fa && option.dataset.en) {
+      option.textContent = lang === 'en'
+        ? option.dataset.en
+        : option.dataset.fa;
+    }
+  });
+
+  // ترجمه آگهی‌های دریافتی از Supabase
+  document.querySelectorAll('.property').forEach(card => {
+    const deal = card.querySelector('.tag');
+    const kind = card.querySelector('h3');
+
+    if (deal?.dataset.fa) {
+      deal.textContent = lang === 'en'
+        ? deal.dataset.en
+        : deal.dataset.fa;
+    }
+
+    if (kind?.dataset.fa) {
+      kind.textContent = lang === 'en'
+        ? kind.dataset.en
+        : kind.dataset.fa;
+    }
+  });
+
+  document.querySelectorAll('.area-label').forEach(el => {
+    el.textContent = lang === 'en' ? 'Area:' : 'متراژ:';
+  });
+
+  document.querySelectorAll('.currency').forEach(el => {
+    el.textContent = lang === 'en' ? 'Toman' : 'تومان';
+  });
+
+  const empty = document.getElementById('emptyListings');
+
+  if (empty) {
+    empty.textContent = lang === 'en'
+      ? 'No published listings yet.'
+      : 'هنوز آگهی منتشرشده‌ای ثبت نشده است.';
+  }
+
+  localStorage.setItem('siteLanguage',lang);
+}
+
+function toggleLanguage() {
+  applyLanguage(currentLang() === 'fa' ? 'en' : 'fa');
+}
+
+// تغییر تم
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light');
+
+  localStorage.setItem(
+    'siteTheme',
+    isLight ? 'light' : 'dark'
+  );
+
+  document.getElementById('themeIcon').textContent =
+    isLight ? '🌙' : '☀️';
+}
+
+// انتخاب دسته‌بندی
+function chooseKind(value) {
+  document.getElementById('kind').value = value;
+  searchProperties();
+}
+
+function chooseDeal(value) {
+  document.getElementById('deal').value = value;
+  searchProperties();
+}
+
+// جستجوی آگهی‌ها
+function searchProperties() {
+  const deal = document.getElementById('deal').value;
+  const kind = document.getElementById('kind').value;
+  const city = document.getElementById('city').value.trim().toLowerCase();
+  const budget = Number(document.getElementById('budget').value) || Infinity;
+
+  let count = 0;
+
+  document.querySelectorAll('.property').forEach(item => {
+    const itemDeal = item.dataset.deal || '';
+    const itemKind = item.dataset.kind || '';
+    const itemCity = item.dataset.city || '';
+    const itemPrice = Number(item.dataset.price) || 0;
+
+    const ok =
+      (!deal || itemDeal === deal) &&
+      (!kind || itemKind === kind) &&
+      (!city || itemCity.toLowerCase().includes(city)) &&
+      (!itemPrice || itemPrice <= budget);
+
+    item.style.display = ok ? 'block' : 'none';
+
+    if (ok) count++;
+  });
+
+  document.getElementById('noResult').style.display =
+    count ? 'none' : 'block';
+
+  document.getElementById('properties').scrollIntoView({
+    behavior:'smooth'
+  });
+}
+
+// دریافت آگهی‌ها از Supabase
 async function loadProperties() {
   const list = document.getElementById('propertyList');
 
   if (!list) return;
 
-  const { data, error } = await supabaseClient
+  const {data,error} = await supabaseClient
     .from('properties')
     .select('*')
-    .eq('status', 'published')
-    .order('created_at', { ascending: false });
+    .eq('status','published')
+    .order('created_at',{ascending:false});
 
   if (error) {
-    console.error('خطا در دریافت آگهی‌ها:', error);
+    console.error('خطا در دریافت آگهی‌ها:',error);
     return;
   }
 
   list.innerHTML = '';
 
   if (!data || data.length === 0) {
-    list.innerHTML = '<p>هنوز آگهی منتشرشده‌ای ثبت نشده است.</p>';
+    list.innerHTML = '<p id="emptyListings"></p>';
+    applyLanguage(currentLang());
     return;
   }
 
- data.forEach(property => {
-  list.innerHTML += `
-    <article class="property">
-      <div class="info">
-        <span class="tag">${property.deal_type || ''}</span>
-        <h3>${property.property_type || 'ملک'}</h3>
-        <p>📍 ${property.city || ''}</p>
-        <p>متراژ: ${property.area || '-'} متر</p>
-        <div class="price">
-          ${property.price || property.deposit || property.monthly_rent || 'توافقی'} تومان
+  data.forEach(property => {
+    const deal = property.deal_type || '';
+    const kind = property.property_type || 'ملک';
+    const city = property.city || '';
+    const price = property.price || property.deposit || property.monthly_rent || '';
+    const area = property.area || '-';
+
+    const dealEnglish = translateValue(deal,'deal');
+    const kindEnglish = translateValue(kind,'kind');
+
+    const safeDeal = String(deal).replaceAll('"','&quot;');
+    const safeKind = String(kind).replaceAll('"','&quot;');
+    const safeCity = String(city).replaceAll('"','&quot;');
+
+    list.insertAdjacentHTML('beforeend',`
+      <article class="property"
+        data-deal="${safeDeal}"
+        data-kind="${safeKind}"
+        data-city="${safeCity}"
+        data-price="${Number(price) || 0}">
+
+        <div class="info">
+
+          <span class="tag"
+            data-fa="${safeDeal}"
+            data-en="${dealEnglish}">
+            ${dealEnglish}
+          </span>
+
+          <h3 data-fa="${safeKind}" data-en="${kindEnglish}">
+            ${kindEnglish}
+          </h3>
+
+          <p>📍 ${city}</p>
+
+          <p>
+            <span class="area-label">
+              ${currentLang() === 'en' ? 'Area:' : 'متراژ:'}
+            </span>
+            ${area}
+            ${currentLang() === 'en' ? 'm²' : 'متر'}
+          </p>
+
+          <div class="price">
+            ${price || (currentLang() === 'en' ? 'Negotiable' : 'توافقی')}
+            <span class="currency">
+              ${currentLang() === 'en' ? 'Toman' : 'تومان'}
+            </span>
+          </div>
+
         </div>
-      </div>
-  </article>
-    `;
+      </article>
+    `);
   });
+
+  applyLanguage(currentLang());
 }
 
-loadProperties();
-</script>
- <script>
-function toggleLanguage() {
-  const root = document.documentElement;
-  const isEnglish = root.lang !== 'en';
-  const lang = isEnglish ? 'en' : 'fa';
+// راه‌اندازی اولیه سایت
+window.addEventListener('DOMContentLoaded',() => {
 
-  root.lang = lang;
-  root.dir = isEnglish ? 'ltr' : 'rtl';
+  // بازیابی تم ذخیره‌شده
+  const savedTheme = localStorage.getItem('siteTheme');
 
-  document.querySelectorAll('[data-fa][data-en]').forEach(element => {
-    if (element.tagName === 'OPTION') {
-      element.textContent = element.dataset[lang];
-    } else {
-      element.textContent = element.dataset[lang];
-    }
-  });
+  document.body.classList.toggle(
+    'light',
+    savedTheme === 'light'
+  );
 
-  document.querySelectorAll('[data-fa-placeholder][data-en-placeholder]').forEach(element => {
-    element.placeholder = isEnglish
-      ? element.dataset.enPlaceholder
-      : element.dataset.faPlaceholder;
-  });
+  document.getElementById('themeIcon').textContent =
+    savedTheme === 'light' ? '🌙' : '☀️';
 
-  document.querySelector('.language').textContent =
-    isEnglish ? 'English / فارسی' : 'فارسی / English';
+  // بازیابی زبان ذخیره‌شده
+  const savedLanguage =
+    localStorage.getItem('siteLanguage') || 'fa';
 
-  localStorage.setItem('siteLanguage', lang);
-}
+  applyLanguage(savedLanguage);
 
-
-window.addEventListener('DOMContentLoaded', () => {
-  const savedLanguage = localStorage.getItem('siteLanguage');
-  if (savedLanguage === 'en') {
-    toggleLanguage();
-  }
+  // بارگذاری آگهی‌ها
+  loadProperties();
 });
+</script>
+
+</body>
+</html>
+
 </script>
 
 </body>
