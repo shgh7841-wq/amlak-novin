@@ -23,7 +23,7 @@
 
 /* Light theme */
 
-[data-theme="light"] {
+body[data-theme="light"] {
     --bg: #f4f6f8;
     --panel: #ffffff;
     --gold: #a87922;
@@ -54,6 +54,7 @@ body {
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     font-size: 20px;
+    transition: background 0.3s, color 0.3s;
 }
 
 button,
@@ -211,6 +212,17 @@ button,
     max-width: 750px;
     margin: 0 auto 25px;
     text-align: center;
+}
+
+/* Light theme - Hero */
+
+body[data-theme="light"] .hero {
+    background: linear-gradient(120deg, #e8edf2, #ffffff);
+    color: #142333;
+}
+
+body[data-theme="light"] .hero p {
+    color: #526170;
 }
 
 /* Section headings */
@@ -412,6 +424,17 @@ footer p {
     color: #b7c1ca;
     font-size: 13px;
     margin: 8px 0;
+}
+
+/* Light theme - Footer */
+
+body[data-theme="light"] footer {
+    background: #e8edf2;
+    color: #142333;
+}
+
+body[data-theme="light"] footer p {
+    color: #526170;
 }
 
 /* Typography */
@@ -617,9 +640,9 @@ p, span, a, label, li {
     margin-left: auto;
     margin-right: auto;
 }
+
 .contact-info {
     direction: ltr;
     unicode-bidi: isolate;
     text-align: left;
 }
-
