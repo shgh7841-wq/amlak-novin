@@ -120,8 +120,6 @@ header .container {
     font-weight: 400;
 }
 
-/* Navigation */
-
 nav {
     display: flex;
     align-items: center;
@@ -523,6 +521,7 @@ p, span, a, label, li {
 
 /* ==================================
    CATEGORY PAGE - ONLY CATEGORIES.HTML
+   اختصاصی صفحه دسته بندی املاک
 ================================== */
 
 .categories-page main > section {
@@ -618,7 +617,7 @@ p, span, a, label, li {
     }
 }
 
-/* Contact alignment */
+/* وسط چین کردن نوشته‌های صفحه تماس با ما */
 
 .contact-card {
     text-align: center !important;
@@ -646,39 +645,4 @@ p, span, a, label, li {
     direction: ltr;
     unicode-bidi: isolate;
     text-align: left;
-}
-
-/* ==================================
-   APPROVED NOVIN LOGO AND BACKGROUND
-   HOME PAGE ONLY
-================================== */
-
-/* Logo */
-body.home-page header .brand {
-    display: block;
-    flex-shrink: 0;
-}
-
-body.home-page header .brand img {
-    width: 170px;
-    height: auto;
-    object-fit: contain;
-}
-
-/* Villa background */
-body.home-page .hero {
-    background:
-        linear-gradient(
-            rgba(4, 17, 35, 0.30),
-            rgba(4, 17, 35, 0.48)
-        ),
-        url("./a_wide_high_resolution_dusk_evening_exterior_arc.png")
-        center center / cover no-repeat;
-}
-
-/* Mobile logo */
-@media (max-width: 560px) {
-    body.home-page header .brand img {
-        width: 125px;
-    }
 }
