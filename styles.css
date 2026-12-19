@@ -646,3 +646,34 @@ p, span, a, label, li {
     unicode-bidi: isolate;
     text-align: left;
 }
+
+/* Novin Real Estate Logo */
+body.home-page header .brand {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+}
+
+body.home-page header .brand img {
+    display: block;
+    width: 220px;
+    height: 95px;
+    object-fit: contain;
+    object-position: center;
+}
+
+@media (max-width: 850px) {
+    body.home-page header .brand img {
+        width: 170px;
+        height: 85px;
+    }
+}
+
+@media (max-width: 560px) {
+    body.home-page header .brand img {
+        width: 140px;
+        height: 75px;
+    }
+}
+
