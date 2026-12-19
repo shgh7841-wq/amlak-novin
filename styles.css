@@ -677,3 +677,57 @@ body.home-page header .brand img {
     }
 }
 
+/* Novin Manager Box */
+.novin-manager {
+    width: 100%;
+    padding: 35px 20px;
+    text-align: center;
+    direction: rtl;
+}
+
+.novin-manager .manager-box {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 28px 20px;
+    background: linear-gradient(135deg, #071827, #173653);
+    border: 2px solid #d6ad52;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.novin-manager .manager-label {
+    display: block;
+    color: #e8c66f;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.novin-manager h2 {
+    color: #f3cf75;
+    font-size: 30px;
+    font-weight: 900;
+    margin: 10px 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.novin-manager .manager-line {
+    width: 100px;
+    height: 3px;
+    background: #d6ad52;
+    margin: 16px auto;
+    border-radius: 5px;
+}
+
+.novin-manager p {
+    color: #ffffff;
+    font-size: 15px;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .novin-manager h2 {
+        font-size: 23px;
+    }
+}
+
+
