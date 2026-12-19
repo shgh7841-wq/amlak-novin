@@ -55,11 +55,13 @@ function toggleLanguage(){
 }
 
 function toggleTheme(){
-  document.body.classList.toggle('light');
-  localStorage.setItem(
-    'siteTheme',
-    document.body.classList.contains('light') ? 'light' : 'dark'
-  );
+  const newTheme =
+    document.body.dataset.theme === 'light' ? 'dark' : 'light';
+
+  document.body.dataset.theme = newTheme;
+  document.body.classList.toggle('light', newTheme === 'light');
+
+  localStorage.setItem('siteTheme', newTheme);
 }
 
 function translateValue(value){
@@ -189,9 +191,11 @@ function filterListings(){
 }
 
 document.addEventListener('DOMContentLoaded',async()=>{
-  if(localStorage.getItem('siteTheme') === 'light'){
-    document.body.classList.add('light');
-  }
+
+  const savedTheme = localStorage.getItem('siteTheme') || 'dark';
+
+  document.body.dataset.theme = savedTheme;
+  document.body.classList.toggle('light', savedTheme === 'light');
 
   applyLanguage(currentLang());
 
