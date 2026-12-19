@@ -1,10 +1,653 @@
 
-/* ==========================================
-   NOVIN REAL ESTATE
-   NAVY BLUE + GOLD
-========================================== */
+@font-face {
+    font-family: 'B Nazanin';
+    src: url('./fonts/BNazanin.woff2') format('woff2'),
+         url('./fonts/BNazanin.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
 
-/* Logo */
+/* =========================
+   AMLAK NOVIN - MAIN STYLE
+========================= */
+
+:root {
+    --bg: #081827;
+    --panel: #102438;
+    --gold: #d9aa4d;
+    --text: #f7f5ef;
+    --muted: #b7c1ca;
+    --line: #294052;
+    --shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+/* Light theme */
+
+body[data-theme="light"] {
+    --bg: #f4f6f8;
+    --panel: #ffffff;
+    --gold: #a87922;
+    --text: #142333;
+    --muted: #667482;
+    --line: #dce2e7;
+}
+
+/* Global */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'B Nazanin', Tahoma, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.9;
+    direction: rtl;
+    text-align: right;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    font-size: 20px;
+    transition: background 0.3s, color 0.3s;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: 'B Nazanin', Tahoma, serif;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Header */
+
+header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    padding: 15px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--gold);
+}
+
+.brand small {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+header nav {
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+nav a {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Buttons */
+
+button,
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #081827;
+}
+
+.btn-primary:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+.outline {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.outline:hover {
+    background: var(--gold);
+    color: #081827;
+}
+
+/* Hero */
+
+.hero {
+    padding: 85px 0;
+    background: linear-gradient(120deg, #061321, #17344d);
+    color: #ffffff;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 4vw, 45px);
+    font-weight: 800;
+    margin-bottom: 22px;
+    display: inline-block;
+    background: linear-gradient(135deg, #d9aa4d, #f3d58c);
+    color: #081827;
+    padding: 14px 35px;
+    border-radius: 14px;
+    border: 2px solid #f3d58c;
+    text-align: center;
+    box-shadow: 0 6px 22px rgba(217, 170, 77, 0.25);
+}
+
+.hero p {
+    color: #d1dce5;
+    font-size: 18px;
+    max-width: 750px;
+    margin: 0 auto 25px;
+    text-align: center;
+}
+
+/* Light theme - Hero */
+
+body[data-theme="light"] .hero {
+    background: linear-gradient(120deg, #e8edf2, #ffffff);
+    color: #142333;
+}
+
+body[data-theme="light"] .hero p {
+    color: #526170;
+}
+
+/* Section headings */
+
+.heading {
+    text-align: center;
+    margin: 55px 0 30px;
+}
+
+.heading h2 {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+/* Categories - Main Page */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.category {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.category:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.category h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Properties */
+
+.properties {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin: 30px 0 60px;
+}
+
+.property {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: var(--shadow);
+}
+
+.property:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.property img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.property h3 {
+    font-size: 18px;
+    font-weight: 700;
+    padding: 15px 18px 5px;
+}
+
+.property p {
+    font-size: 14px;
+    color: var(--muted);
+    padding: 0 18px;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(217,170,77,0.13);
+    color: var(--gold);
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    margin: 12px 18px;
+}
+
+.price {
+    color: var(--gold);
+    font-size: 19px;
+    font-weight: 800;
+    padding: 10px 18px 18px;
+}
+
+/* Filters */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--panel);
+    padding: 20px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    margin: 25px 0;
+}
+
+.filters input,
+.filters select {
+    flex: 1;
+    min-width: 150px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+}
+
+/* Forms */
+
+input,
+textarea,
+select {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 9px;
+    padding: 13px 15px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--gold);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* Contact */
+
+.contact-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+.contact-card h2 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.contact-link {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.contact-link:hover {
+    color: var(--gold);
+}
+
+/* Footer */
+
+footer {
+    background: #061321;
+    color: #ffffff;
+    padding: 40px 0 20px;
+    margin-top: 60px;
+    text-align: center;
+}
+
+footer p {
+    color: #b7c1ca;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+/* Light theme - Footer */
+
+body[data-theme="light"] footer {
+    background: #e8edf2;
+    color: #142333;
+}
+
+body[data-theme="light"] footer p {
+    color: #526170;
+}
+
+/* Typography */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'B Nazanin', Tahoma, serif;
+    line-height: 1.7;
+}
+
+p, span, a, label, li {
+    font-family: 'B Nazanin', Tahoma, serif;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+
+    header .container {
+        flex-wrap: wrap;
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    header nav {
+        order: 3;
+        width: 100%;
+        flex: 0 0 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 60px 15px;
+    }
+
+    .properties {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+
+    .brand {
+        font-size: 21px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 45px 15px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+        padding: 12px 18px;
+        max-width: 100%;
+    }
+
+    .heading h2 {
+        font-size: 22px;
+    }
+
+    .properties {
+        grid-template-columns: 1fr;
+    }
+
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-card {
+        padding: 20px;
+    }
+}
+
+/* ==================================
+   CATEGORY PAGE - ONLY CATEGORIES.HTML
+   اختصاصی صفحه دسته بندی املاک
+================================== */
+
+.categories-page main > section {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.categories-page main > section h1 {
+    text-align: center;
+    font-size: 32px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.categories-page main > section > p {
+    text-align: center;
+    font-size: 19px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.categories-page .categories {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.categories-page .category {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 210px;
+    padding: 22px 15px;
+    text-align: center;
+    line-height: 1.9;
+}
+
+.categories-page .category .emoji {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.categories-page .category strong {
+    display: block;
+    font-family: 'B Nazanin', Tahoma, serif;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.8;
+    margin-bottom: 8px;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+.categories-page .category .muted {
+    display: block;
+    font-family: 'B Nazanin', Tahoma, serif;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-top: 3px;
+    white-space: normal;
+}
+
+@media (max-width: 700px) {
+
+    .categories-page .categories {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .categories-page .category {
+        min-height: 190px;
+        padding: 18px 10px;
+    }
+
+    .categories-page .category strong {
+        font-size: 20px;
+    }
+
+    .categories-page .category .muted {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .categories-page .categories {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* وسط چین کردن نوشته‌های صفحه تماس با ما */
+
+.contact-card {
+    text-align: center !important;
+}
+
+.contact-card h1,
+.contact-card h2,
+.contact-card h3,
+.contact-card p,
+.contact-card span {
+    text-align: center !important;
+}
+
+.contact-card .contact-link {
+    text-align: center !important;
+    display: block;
+}
+
+.contact-card {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.contact-info {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+}
+
+/* Novin Real Estate Logo */
 body.home-page header .brand {
     display: flex;
     align-items: center;
@@ -13,178 +656,77 @@ body.home-page header .brand {
 }
 
 body.home-page header .brand img {
+    display: block;
     width: 220px;
-    height: 125px;
+    height: 95px;
     object-fit: contain;
+    object-position: center;
 }
 
-/* Header */
-body.home-page header {
-    background: #ffffff;
-    border-bottom: 3px solid #d9aa4d;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
-}
-
-/* Navigation */
-body.home-page header nav a {
-    color: #071827;
-    font-weight: bold;
-    font-size: 16px;
-}
-
-body.home-page header nav a:hover {
-    color: #c28b22;
-}
-
-/* Header buttons */
-body.home-page header .outline {
-    color: #071827;
-    border: 1px solid #d9aa4d;
-    background: #ffffff;
-}
-
-body.home-page header .outline:hover {
-    background: #d9aa4d;
-    color: #071827;
-}
-
-/* Main background */
-body.home-page {
-    background: #071827;
-}
-
-/* Hero */
-body.home-page .hero {
-    min-height: 520px;
-    padding: 85px 8%;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(3, 18, 38, 0.12),
-            rgba(3, 18, 38, 0.78)
-        ),
-        url("./a_wide_high_resolution_dusk_evening_exterior_arc.png")
-        center center / cover no-repeat;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-end;
-    text-align: right;
-}
-
-/* Main title */
-body.home-page .hero h1 {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-    color: #ffffff;
-    font-size: clamp(30px, 4vw, 48px);
-    text-align: right;
-    padding: 10px 0;
-    text-shadow: 0 4px 12px rgba(0,0,0,0.7);
-}
-
-/* Subtitle */
-body.home-page .hero p {
-    color: #f3d58c;
-    font-size: 22px;
-    font-weight: bold;
-    text-align: right;
-    margin: 0;
-    text-shadow: 0 3px 8px rgba(0,0,0,0.7);
-}
-
-/* Manager Box */
-body.home-page .manager-box {
-    box-sizing: border-box;
-    width: 90%;
-    max-width: 850px;
-    margin: 35px auto;
-    padding: 25px 20px;
-    text-align: center;
-    direction: rtl;
-    background: linear-gradient(135deg, #102b46, #071827);
-    color: #f3cf75;
-    border: 2px solid #d6ad52;
-    border-radius: 15px;
-    box-shadow: 0 6px 22px rgba(0,0,0,0.3);
-    font-size: 34px;
-    font-weight: 900;
-}
-
-/* Mobile */
 @media (max-width: 850px) {
-
-    body.home-page header {
-        flex-wrap: wrap;
-    }
-
     body.home-page header .brand img {
         width: 170px;
-        height: 95px;
-    }
-
-    body.home-page .hero {
-        min-height: 420px;
-        padding: 55px 25px;
+        height: 85px;
     }
 }
 
 @media (max-width: 560px) {
-
     body.home-page header .brand img {
         width: 140px;
-        height: 85px;
-    }
-
-    body.home-page .hero {
-        min-height: 350px;
-        padding: 40px 18px;
-        align-items: center;
-        text-align: center;
-    }
-
-    body.home-page .hero h1,
-    body.home-page .hero p {
-        text-align: center;
-    }
-
-    body.home-page .hero h1 {
-        font-size: 27px;
-    }
-
-    body.home-page .hero p {
-        font-size: 18px;
-    }
-
-    body.home-page .manager-box {
-        font-size: 25px;
-        padding: 20px 10px;
+        height: 75px;
     }
 }
 
-/* Management Box */
-.home-page .manager-box {
-    width: 85%;
-    max-width: 850px;
-    margin: 35px auto;
-    padding: 25px 15px;
-    box-sizing: border-box;
+/* Novin Manager Box */
+.novin-manager {
+    width: 100%;
+    padding: 35px 20px;
     text-align: center;
     direction: rtl;
+}
+
+.novin-manager .manager-box {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 28px 20px;
     background: linear-gradient(135deg, #071827, #173653);
-    color: #f3cf75;
     border: 2px solid #d6ad52;
-    border-radius: 15px;
-    font-size: 34px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.novin-manager .manager-label {
+    display: block;
+    color: #e8c66f;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.novin-manager h2 {
+    color: #f3cf75;
+    font-size: 30px;
     font-weight: 900;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    margin: 10px 0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.novin-manager .manager-line {
+    width: 100px;
+    height: 3px;
+    background: #d6ad52;
+    margin: 16px auto;
+    border-radius: 5px;
+}
+
+.novin-manager p {
+    color: #ffffff;
+    font-size: 15px;
+    margin: 0;
 }
 
 @media (max-width: 600px) {
-    .home-page .manager-box {
-        font-size: 25px;
-        padding: 20px 10px;
+    .novin-manager h2 {
+        font-size: 23px;
     }
 }
+
