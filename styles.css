@@ -163,3 +163,28 @@ body.home-page .manager-box {
         padding: 20px 10px;
     }
 }
+
+/* Management Box */
+.home-page .manager-box {
+    width: 85%;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 25px 15px;
+    box-sizing: border-box;
+    text-align: center;
+    direction: rtl;
+    background: linear-gradient(135deg, #071827, #173653);
+    color: #f3cf75;
+    border: 2px solid #d6ad52;
+    border-radius: 15px;
+    font-size: 34px;
+    font-weight: 900;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+}
+
+@media (max-width: 600px) {
+    .home-page .manager-box {
+        font-size: 25px;
+        padding: 20px 10px;
+    }
+}
