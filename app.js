@@ -1,4 +1,5 @@
 
+
 const SUPABASE_URL = 'https://dbldjdzwugpmrylompps.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_mdE7bnq_-Gq-Cds4LLNSuQ_K_zm1ylF';
 
@@ -100,25 +101,41 @@ async function initSupabase(){
   );
 }
 
+// دریافت آگهی‌ها همراه تصاویر
 async function fetchProperties(){
   await initSupabase();
 
   if(!supabaseClient) return [];
 
-  const {data,error} = await supabaseClient
+  const {data: properties,error} = await supabaseClient
     .from('properties')
     .select('*')
     .eq('status','published')
     .order('created_at',{ascending:false});
 
   if(error){
-    console.error('Supabase:',error);
+    console.error('Supabase properties:',error);
     return [];
   }
 
-  return data || [];
+  const {data: images,error: imageError} = await supabaseClient
+    .from('property_images')
+    .select('property_id,image_url,sort_order')
+    .order('sort_order');
+
+  if(imageError){
+    console.error('Supabase images:',imageError);
+  }
+
+  return (properties || []).map(property => ({
+    ...property,
+    images: (images || []).filter(
+      img => img.property_id === property.id
+    )
+  }));
 }
 
+// نمایش آگهی‌ها و تصاویر
 function renderProperties(items){
   const list = document.getElementById('propertyList');
 
@@ -142,18 +159,41 @@ function renderProperties(items){
       ? `${safe(p.area)} ${currentLang() === 'en' ? 'm²' : 'متر'}`
       : '-';
 
+    const image = p.images && p.images.length
+      ? `<img
+           class="property-image"
+           src="${safe(p.images[0].image_url)}"
+           alt="${safe(p.title || kind)}"
+           loading="lazy"
+           style="width:100%;height:220px;object-fit:cover;border-radius:10px 10px 0 0;"
+         >`
+      : '';
+
     return `
       <article class="property"
         data-kind="${safe(p.property_type || '')}"
         data-deal="${safe(p.deal_type || '')}"
         data-city="${safe(p.city || '')}">
-        <span class="tag">${safe(deal)}</span>
-        <h3>${safe(kind)}</h3>
-        <p class="muted">📍 ${safe(p.city || '')}</p>
-        <p class="muted">${currentLang() === 'en' ? 'Area' : 'متراژ'}: ${area}</p>
-        <div class="price">
-          ${money(price)} ${currentLang() === 'en' ? 'Toman' : 'تومان'}
+
+        ${image}
+
+        <div class="property-content" style="padding:12px;">
+          <span class="tag">${safe(deal)}</span>
+
+          <h3>${safe(p.title || kind)}</h3>
+
+          <p class="muted">📍 ${safe(p.city || '')}</p>
+
+          <p class="muted">
+            ${currentLang() === 'en' ? 'Area' : 'متراژ'}: ${area}
+          </p>
+
+          <div class="price">
+            ${money(price)}
+            ${currentLang() === 'en' ? 'Toman' : 'تومان'}
+          </div>
         </div>
+
       </article>
     `;
   }).join('');
