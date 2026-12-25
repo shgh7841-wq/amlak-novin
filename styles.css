@@ -730,3 +730,15 @@ body.home-page header .brand img {
     }
 }
 
+
+/* اصلاح نمایش تصاویر آگهی‌های املاک */
+.property img.property-image {
+    display: block !important;
+    width: 100% !important;
+    height: 220px !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    background: #f1f1f1 !important;
+}
+
