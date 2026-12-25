@@ -786,5 +786,46 @@ body.home-page header .brand img {
         width: 100%;
     }
 }
+/* اصلاح هدر فقط در گوشی صفحه اصلی */
+@media (max-width: 560px) {
 
+    body.home-page header {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+    }
+
+    body.home-page header .brand {
+        order: 1 !important;
+        flex: 0 0 auto !important;
+    }
+
+    body.home-page header .brand img {
+        width: 95px !important;
+        height: 65px !important;
+    }
+
+    body.home-page header .actions {
+        order: 2 !important;
+        display: flex !important;
+        flex: 0 0 auto !important;
+        flex-direction: row !important;
+        gap: 5px !important;
+    }
+
+    body.home-page header .actions button {
+        padding: 7px 8px !important;
+        font-size: 11px !important;
+        white-space: nowrap !important;
+    }
+
+    body.home-page header nav {
+        order: 3 !important;
+        flex: 0 0 100% !important;
+        width: 100% !important;
+    }
+}
 
