@@ -159,13 +159,34 @@ function renderProperties(items){
       : '-';
 
     const image = p.images && p.images.length
-      ? `<img
-           class="property-image"
-           src="${safe(p.images[0].image_url)}"
-           alt="${safe(p.title || kind)}"
-           loading="lazy"
-           style="display:block;width:100%;height:220px;object-fit:contain;background:#f1f1f1;border-radius:10px 10px 0 0;"
-         >`
+      ? `
+        <div style="
+          display:grid;
+          grid-template-columns:${p.images.length > 1 ? 'repeat(2,minmax(0,1fr))' : '1fr'};
+          gap:5px;
+          width:100%;
+          overflow:hidden;
+          border-radius:10px 10px 0 0;
+        ">
+          ${p.images.map(img => `
+            <img
+              class="property-image"
+              src="${safe(img.image_url)}"
+              alt="${safe(p.title || kind)}"
+              loading="lazy"
+              style="
+                display:block;
+                width:100%;
+                max-width:100%;
+                min-width:0;
+                height:220px;
+                object-fit:contain;
+                background:#f1f1f1;
+              "
+            >
+          `).join('')}
+        </div>
+      `
       : '';
 
     return `
