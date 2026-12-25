@@ -1,0 +1,193 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #071827;
+  color: #fff;
+  font-family: Tahoma, Arial, sans-serif;
+  line-height: 1.8;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.login-box,
+.panel {
+  background: #10283a;
+  border: 1px solid #25465e;
+  border-radius: 14px;
+  padding: 25px;
+  margin: 20px 0;
+}
+
+.login-box {
+  max-width: 420px;
+  margin: 80px auto;
+}
+
+h1, h2 {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 23px;
+}
+
+h2 {
+  font-size: 20px;
+  color: #69c5ff;
+}
+
+label {
+  display: block;
+  margin: 15px 0 5px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #46657a;
+  background: #071827;
+  color: white;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  background: #1687c9;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  margin-top: 15px;
+}
+
+button:hover {
+  opacity: .85;
+}
+
+.logout,
+.delete {
+  background: #b83232;
+}
+
+.secondary {
+  background: #526778;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.topbar p {
+  color: #b8cbd8;
+  margin: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.message {
+  color: #ffd27b;
+  min-height: 25px;
+}
+
+.property-card {
+  background: #071827;
+  border: 1px solid #35546a;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 15px 0;
+}
+
+.property-card h3 {
+  margin-top: 0;
+}
+
+.property-card p {
+  color: #c4d2dc;
+}
+
+.property-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.property-actions button {
+  margin-top: 5px;
+}
+
+.publish {
+  background: #16834b;
+}
+
+.image-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.image-item {
+  width: 125px;
+  padding: 5px;
+  border: 1px solid #46657a;
+  border-radius: 8px;
+}
+
+.image-item img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.image-item button {
+  width: 100%;
+  padding: 5px;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.image-item.marked {
+  opacity: .4;
+  border: 2px solid #ff5555;
+}
+
+@media(max-width:600px) {
+  body {
+    padding: 10px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .login-box,
+  .panel {
+    padding: 16px;
+  }
+}
