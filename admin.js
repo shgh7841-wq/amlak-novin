@@ -111,7 +111,39 @@ $('logoutButton').addEventListener('click', async () => {
   $('password').value = '';
 });
 
-// تبدیل مبلغ
+// تبدیل مبلغ به عدد قابل ذخیره
+function parseAmount(value) {
+  let number = String(value ?? '').trim();
+
+  // تبدیل اعداد فارسی به انگلیسی
+  number = number.replace(/[۰-۹]/g, digit =>
+    String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))
+  );
+
+  // تبدیل اعداد عربی به انگلیسی
+  number = number.replace(/[٠-٩]/g, digit =>
+    String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit))
+  );
+
+  // حذف جداکننده‌های هزارگان و فاصله‌ها
+  number = number.replace(/[,\u060C\u066C\s]/g, '');
+
+  if (number === '') return 0;
+
+  if (!/^\d+$/.test(number)) {
+    throw new Error('لطفاً مبلغ را فقط با عدد وارد کنید.');
+  }
+
+  const result = Number(number);
+
+  if (!Number.isSafeInteger(result)) {
+    throw new Error('مبلغ واردشده بیش از حد مجاز است.');
+  }
+
+  return result;
+}
+
+// نمایش مبلغ
 function money(value) {
   return Number(value || 0).toLocaleString('fa-IR');
 }
@@ -191,7 +223,7 @@ async function loadProperties() {
   }).join('');
 }
 
-// انتخاب فایل‌های تصویری
+// استخراج مسیر فایل از لینک تصویر
 function storagePathFromUrl(url) {
   const marker = '/object/public/property-images/';
   const index = String(url).indexOf(marker);
@@ -220,7 +252,7 @@ async function removeStorageFiles(urls) {
   }
 }
 
-// تصاویر فعلی ملک
+// نمایش تصاویر فعلی ملک
 function renderExistingImages() {
   $('existingImages').innerHTML = currentImages.map(img => `
     <div class="image-item ${
@@ -263,9 +295,11 @@ async function editProperty(id) {
   $('address').value = p.address || '';
   $('area').value = p.area ?? '';
   $('bedrooms').value = p.bedrooms ?? '';
+
   $('price').value = p.price ?? 0;
   $('deposit').value = p.deposit ?? 0;
   $('monthlyRent').value = p.monthly_rent ?? 0;
+
   $('description').value = p.description || '';
   $('status').value = p.status || 'draft';
 
@@ -340,9 +374,12 @@ $('propertyForm').addEventListener('submit', async event => {
       address: $('address').value.trim() || null,
       area: optionalNumber($('area').value),
       bedrooms: optionalNumber($('bedrooms').value),
-      price: Number($('price').value) || 0,
-      deposit: Number($('deposit').value) || 0,
-      monthly_rent: Number($('monthlyRent').value) || 0,
+
+      // تبدیل مبلغ‌های تایپ‌شده به عدد
+      price: parseAmount($('price').value),
+      deposit: parseAmount($('deposit').value),
+      monthly_rent: parseAmount($('monthlyRent').value),
+
       description: $('description').value.trim() || null,
       status: $('status').value,
       updated_at: new Date().toISOString()
