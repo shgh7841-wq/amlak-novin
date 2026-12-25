@@ -742,3 +742,49 @@ body.home-page header .brand img {
     background: #f1f1f1 !important;
 }
 
+/* اصلاح چیدمان آرم و دکمه‌ها در موبایل - فقط صفحه اصلی */
+
+@media (max-width: 560px) {
+
+    body.home-page header {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+        padding: 8px 10px;
+    }
+
+    body.home-page header .brand {
+        flex: 0 0 auto;
+    }
+
+    body.home-page header .brand img {
+        width: 105px;
+        height: 65px;
+    }
+
+    body.home-page header .actions {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 5px;
+        flex: 0 0 auto;
+    }
+
+    body.home-page header .actions button {
+        padding: 7px 8px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    body.home-page header nav {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+    }
+}
+
+
