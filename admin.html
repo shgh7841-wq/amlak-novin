@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071827">
+  <title>مدیریت املاک نوین</title>
+
+  <link rel="stylesheet" href="admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+
+  <main class="container">
+
+    <!-- ورود مدیر -->
+    <section id="loginView" class="login-box">
+      <h1>پنل مدیریت املاک نوین</h1>
+      <p>ورود مخصوص مدیر سایت</p>
+
+      <form id="loginForm">
+        <label>نام کاربری</label>
+        <input
+          id="username"
+          type="text"
+          placeholder="ADMIN"
+          dir="ltr"
+          autocomplete="username"
+          required
+        >
+
+        <label>رمز عبور</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="رمز عبور"
+          dir="ltr"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="submit">ورود به پنل</button>
+        <p id="loginMessage" class="message"></p>
+      </form>
+    </section>
+
+    <!-- محیط مدیریت -->
+    <section id="adminApp" hidden>
+
+      <header class="topbar">
+        <div>
+          <h1>مدیریت املاک نوین</h1>
+          <p>خوش آمدید، مدیر سایت</p>
+        </div>
+
+        <button id="logoutButton" class="logout">
+          خروج
+        </button>
+      </header>
+
+      <section class="panel">
+
+        <h2 id="formTitle">ثبت ملک جدید</h2>
+
+        <form id="propertyForm">
+
+          <input type="hidden" id="propertyId">
+
+          <label>عنوان آگهی *</label>
+          <input id="title" type="text" required
+                 placeholder="مثلاً ویلای دوبلکس">
+
+          <div class="form-grid">
+
+            <div>
+              <label>نوع ملک *</label>
+              <select id="propertyType" required>
+                <option value="">انتخاب کنید</option>
+                <option value="باغ">باغ</option>
+                <option value="ویلا">ویلا</option>
+                <option value="مسکونی">مسکونی</option>
+                <option value="تجاری">تجاری</option>
+                <option value="زمین">زمین</option>
+                <option value="آپارتمان">آپارتمان</option>
+              </select>
+            </div>
+
+            <div>
+              <label>نوع معامله *</label>
+              <select id="dealType" required>
+                <option value="">انتخاب کنید</option>
+                <option value="خرید">خرید</option>
+                <option value="فروش">فروش</option>
+                <option value="رهن">رهن</option>
+                <option value="اجاره">اجاره</option>
+              </select>
+            </div>
+
+            <div>
+              <label>استان</label>
+              <input id="province" value="قزوین">
+            </div>
+
+            <div>
+              <label>شهر</label>
+              <input id="city" value="کوهین">
+            </div>
+
+            <div>
+              <label>متراژ (متر مربع)</label>
+              <input id="area" type="number" min="0">
+            </div>
+
+            <div>
+              <label>تعداد اتاق خواب</label>
+              <input id="bedrooms" type="number" min="0">
+            </div>
+
+            <div>
+              <label>قیمت (تومان)</label>
+              <input id="price" type="number" min="0" value="0">
+            </div>
+
+            <div>
+              <label>مبلغ رهن (تومان)</label>
+              <input id="deposit" type="number" min="0" value="0">
+            </div>
+
+            <div>
+              <label>اجاره ماهانه (تومان)</label>
+              <input id="monthlyRent" type="number" min="0" value="0">
+            </div>
+
+            <div>
+              <label>وضعیت آگهی</label>
+              <select id="status">
+                <option value="draft">پیش‌نویس</option>
+                <option value="published">منتشرشده</option>
+                <option value="sold">فروخته‌شده</option>
+                <option value="rented">اجاره‌رفته</option>
+                <option value="inactive">غیرفعال</option>
+              </select>
+            </div>
+
+          </div>
+
+          <label>آدرس ملک</label>
+          <input id="address" type="text">
+
+          <label>توضیحات ملک</label>
+          <textarea id="description" rows="5"></textarea>
+
+          <label>تصاویر ملک (امکان انتخاب چند تصویر)</label>
+          <input
+            id="images"
+            type="file"
+            accept="image/*"
+            multiple
+          >
+
+          <div id="existingImages" class="image-list"></div>
+
+          <button type="submit" id="saveButton">
+            ثبت ملک
+          </button>
+
+          <button type="button" id="cancelEdit" class="secondary" hidden>
+            انصراف از ویرایش
+          </button>
+
+          <p id="formMessage" class="message"></p>
+
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>آگهی‌های ثبت‌شده</h2>
+        <div id="propertyList">
+          در حال دریافت آگهی‌ها...
+        </div>
+      </section>
+
+    </section>
+
+  </main>
+
+</body>
+</html>
