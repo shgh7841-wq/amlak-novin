@@ -1,5 +1,4 @@
 
-
 const SUPABASE_URL = 'https://dbldjdzwugpmrylompps.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_mdE7bnq_-Gq-Cds4LLNSuQ_K_zm1ylF';
 
@@ -165,7 +164,7 @@ function renderProperties(items){
            src="${safe(p.images[0].image_url)}"
            alt="${safe(p.title || kind)}"
            loading="lazy"
-           style="width:100%;height:220px;object-fit:cover;border-radius:10px 10px 0 0;"
+           style="display:block;width:100%;height:220px;object-fit:contain;background:#f1f1f1;border-radius:10px 10px 0 0;"
          >`
       : '';
 
